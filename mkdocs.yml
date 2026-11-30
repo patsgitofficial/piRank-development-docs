@@ -1,0 +1,40 @@
+site_name: PiRank Documentation
+site_description: Technical documentation and API reports for the PiRank SEO platform.
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - RESEARCH:
+      - Overview: research/index.md
+      - Keywords:
+          - APIs: research/keywords/apis.md
+          - API Testing: research/keywords/testing.md
+          - Improvements: research/keywords/improvements.md
+      - Competitors:
+          - APIs: research/competitors/apis.md
+          - API Testing: research/competitors/testing.md
+          - Improvements: research/competitors/improvements.md
+      - Rankings:
+          - APIs: research/rankings/apis.md
+          - API Testing: research/rankings/testing.md
+          - Improvements: research/rankings/improvements.md
