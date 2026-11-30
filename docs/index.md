@@ -2,6 +2,11 @@
 
 Welcome to the PiRank technical documentation site.
 
+## BRAND
+
+- [API Documentation](brand/apis.md)
+- [Test Results & Optimization](brand/testing.md)
+
 ## RESEARCH
 
 - [Overview](research/index.md)

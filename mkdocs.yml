@@ -24,6 +24,9 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - BRAND:
+      - API Documentation: brand/apis.md
+      - Test Results & Optimization: brand/testing.md
   - RESEARCH:
       - Overview: research/index.md
       - Keywords:
