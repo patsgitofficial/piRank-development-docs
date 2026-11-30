@@ -1,10 +1,13 @@
-# Brand Module API Documentation
+# Brand APIs
 
-This document covers **only the Brand module APIs** (`account-service` Brand CRUD and `strategy-service` Brand Profile, Profile Fill, Offerings, Voice, Facts & Proof, Audiences, and Markets).
+**Route:** `/w/:wid/b/:bid/brand`
+**Base Paths:**
 
-- **Base path for brand-scoped routes:** `…` = `/v1/workspaces/:workspaceId/brands/:brandId`
-- **Cookie / CSRF rule:** Browser `POST`/`PATCH`/`PUT`/`DELETE` requests require `x-csrf-token` matching the `acme_csrf` cookie.
-- **Optimistic locking:** `PATCH` routes require `If-Match: "v<version>"` (returned in `ETag` or `version`).
+- `account-service` (`:4001`): `/v1/workspaces/:workspaceId/brands`
+- `strategy-service` (`:4002`): `…` = `/v1/workspaces/:workspaceId/brands/:brandId`
+
+**Cookie / CSRF rule:** Browser `POST`/`PATCH`/`PUT`/`DELETE` requests require `x-csrf-token` matching the `acme_csrf` cookie.
+**Optimistic locking:** `PATCH` routes require `If-Match: "v<version>"` (returned in `ETag` or `version`).
 
 ---
 
@@ -80,31 +83,3 @@ This document covers **only the Brand module APIs** (`account-service` Brand CRU
 | `GET` | `…/facts/:id/uses` | `brand.read` | — | List where the fact is used |
 | `POST` | `…/facts/:id/find-uses` | `brand.edit` | — | Scan site/content for one fact (`202`) |
 | `POST` | `…/facts/find-uses` | `brand.edit` | — | Scan site/content for all facts (`202`) |
-
----
-
-## 7. Audiences (`strategy-service`, `:4002`)
-
-| Method | Path | Permission | Body / Headers | Description |
-|---|---|---|---|---|
-| `GET` | `…/audiences` | `brand.read` | `?includeDisabled=true\|false` | List audiences |
-| `GET` | `…/audiences/:id` | `brand.read` | — | Get single audience (returns `ETag`) |
-| `POST` | `…/audiences` | `brand.edit` | `{ name, attributes?, offeringIds?, marketIds? }` | Add audience (`201`) |
-| `PATCH` | `…/audiences/:id` | `brand.edit` | `If-Match` + `{ name?, attributes?, offeringIds?, marketIds? }` | Update audience |
-| `POST` | `…/audiences/:id/decision` | `brand.edit` | `{ action: 'confirm'\|'reject'\|'keep' }` | Confirm, reject, or dismiss `"Needs another look"` |
-| `POST` | `…/audiences/:id/enabled` | `brand.edit` | `{ enabled: boolean }` | Enable or switch off an audience |
-| `POST` | `…/audiences/reorder` | `brand.edit` | `{ ids: uuid[] }` | Update audience priority order |
-| `POST` | `…/audiences/merge` | `brand.edit` | `{ keepId, otherIds, name? }` | Merge multiple audiences |
-| `POST` | `…/audiences/:id/split` | `brand.edit` | `{ names: string[] }` | Split audience into 2–6 segments (`201`) |
-
----
-
-## 8. Markets (`strategy-service`, `:4002`)
-
-| Method | Path | Permission | Body | Description |
-|---|---|---|---|---|
-| `GET` | `…/markets` | `brand.read` | — | List target markets |
-| `POST` | `…/markets` | `brand.edit` | `{ country, region?, city?, language? }` | Add market (`201`) |
-| `POST` | `…/markets/:id/primary` | `brand.edit` | — | Set primary market (flags affected audiences) |
-| `POST` | `…/markets/:id/decision` | `brand.edit` | `{ action: 'confirm'\|'reject' }` | Confirm or reject AI-proposed market |
-| `DELETE` | `…/markets/:id` | `brand.edit` | — | Remove market |

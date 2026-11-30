@@ -4,8 +4,9 @@ Welcome to the PiRank technical documentation site.
 
 ## BRAND
 
-- [API Documentation](brand/apis.md)
-- [Test Results & Optimization](brand/testing.md)
+- [Overview](brand/index.md)
+- **Brand:** [APIs](brand/brand/apis.md) · [API Testing](brand/brand/testing.md) · [Improvements](brand/brand/improvements.md)
+- **Audiences & markets:** [APIs](brand/audiences/apis.md) · [API Testing](brand/audiences/testing.md) · [Improvements](brand/audiences/improvements.md)
 
 ## RESEARCH
 
